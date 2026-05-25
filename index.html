@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)file:///C:/Users/HP/Downloads/sider_peru-5_3.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precio Materiales – Construcción 3er Piso</title>
+<link href="./Precio Materiales – Construcción 3er Piso_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #c0392b;
+    --acero: #1a1a2e;
+    --acero-medio: #16213e;
+    --oro: #f0c040;
+    --blanco: #f5f5f5;
+    --celeste: #7ec8e3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--acero);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem .75rem;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,.015) 60px, rgba(255,255,255,.015) 61px),
+      repeating-linear-gradient(0deg,  transparent, transparent 60px, rgba(255,255,255,.015) 60px, rgba(255,255,255,.015) 61px);
+    pointer-events: none;
+  }
+  .tarjeta {
+    width: 100%;
+    max-width: 860px;
+    background: var(--acero-medio);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.6), 0 0 120px rgba(192,57,43,.12);
+    animation: aparecer .6s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(30px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .encabezado {
+    background: var(--rojo);
+    padding: 1.4rem 2rem 1.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .encabezado::after {
+    content: 'P';
+    position: absolute;
+    right: -5px; top: -15px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 130px;
+    color: rgba(0,0,0,.12);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .enc-top {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .encabezado h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: .12em;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0,0,0,.35);
+    line-height: 1;
+  }
+  .enc-proveedor {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    color: rgba(255,255,255,.55);
+    letter-spacing: .1em;
+    border-left: 1px solid rgba(255,255,255,.25);
+    padding-left: .9rem;
+    line-height: 1.4;
+  }
+  .enc-proveedor strong {
+    display: block;
+    color: rgba(255,255,255,.85);
+    font-size: .75rem;
+    letter-spacing: .05em;
+  }
+  .encabezado .sub {
+    font-size: .65rem;
+    color: rgba(255,255,255,.6);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-top: .35rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .barra-acento {
+    height: 3px;
+    background: linear-gradient(90deg, var(--oro), transparent);
+    margin-top: .9rem;
+  }
+
+  .seccion-titulo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .95rem;
+    letter-spacing: .2em;
+    color: var(--rojo);
+    padding: 1.1rem 2rem .4rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .seccion-titulo::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(192,57,43,.3);
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  thead th {
+    font-family: 'DM Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.38);
+    padding: .4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  th.h-cant { width: 70px;  text-align: center; padding-left: 2rem; }
+  th.h-desc {               text-align: left;   padding-left: .5rem; }
+  th.h-pu   { width: 110px; text-align: right; }
+  th.h-tot  { width: 120px; text-align: right;  padding-right: 2rem; }
+
+  tbody tr {
+    opacity: 0;
+    transform: translateX(-14px);
+    animation: deslizar .38s cubic-bezier(.22,1,.36,1) forwards;
+    transition: background .15s;
+    cursor: default;
+  }
+  tbody tr:nth-child(1) { animation-delay: .10s; }
+  tbody tr:nth-child(2) { animation-delay: .20s; }
+  tbody tr:nth-child(3) { animation-delay: .30s; }
+  tbody tr:nth-child(4) { animation-delay: .40s; }
+  tbody tr:nth-child(5) { animation-delay: .50s; }
+  tbody tr:nth-child(6) { animation-delay: .60s; }
+  tbody tr:nth-child(7) { animation-delay: .70s; }
+  tbody tr:nth-child(8) { animation-delay: .80s; }
+  tbody tr:nth-child(9) { animation-delay: .90s; }
+  @keyframes deslizar { to { opacity: 1; transform: none; } }
+  tbody tr:hover { background: rgba(255,255,255,.04); }
+
+  tbody td { padding: .7rem 0; border-bottom: 1px solid rgba(255,255,255,.04); }
+
+  .td-cant {
+    font-family: 'DM Mono', monospace;
+    font-size: .82rem;
+    color: rgba(255,255,255,.42);
+    text-align: center;
+    padding-left: 2rem;
+    width: 70px;
+    white-space: nowrap;
+  }
+  .td-desc {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--blanco);
+    padding-left: .5rem;
+    padding-right: .5rem;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(192,57,43,.18);
+    border: 1px solid rgba(192,57,43,.4);
+    color: #e88;
+    font-family: 'DM Mono', monospace;
+    font-size: .58rem;
+    padding: .05rem .35rem;
+    border-radius: 2px;
+    margin-left: .25rem;
+    vertical-align: middle;
+  }
+  .td-pu {
+    font-family: 'DM Mono', monospace;
+    font-size: .82rem;
+    color: rgba(255,255,255,.42);
+    text-align: right;
+    width: 110px;
+    white-space: nowrap;
+  }
+  .td-tot {
+    font-family: 'DM Mono', monospace;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--oro);
+    text-align: right;
+    padding-right: 2rem;
+    width: 120px;
+    white-space: nowrap;
+  }
+  tbody tr:hover .td-pu  { color: rgba(255,255,255,.72); transition: color .15s; }
+  tbody tr:hover .td-tot { text-shadow: 0 0 12px rgba(240,192,64,.5); }
+
+  .fila-subtotal { background: rgba(255,255,255,.035); }
+  .fila-subtotal td {
+    padding: .8rem 0;
+    border-top: 2px solid rgba(255,255,255,.1);
+    border-bottom: 2px solid rgba(255,255,255,.1);
+  }
+  .sub-label {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: .15em;
+    font-size: .95rem;
+    color: rgba(255,255,255,.78);
+    padding-left: 2rem !important;
+  }
+  .sub-monto {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--celeste);
+    text-align: right;
+    padding-right: 2rem !important;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(126,200,227,.25);
+  }
+
+  .fila-descuento td { padding: .5rem 0; border-bottom: 1px dashed rgba(126,200,227,.2); }
+  .desc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    color: rgba(126,200,227,.6);
+    padding-left: 2rem !important;
+    letter-spacing: .07em;
+  }
+  .desc-monto {
+    font-family: 'DM Mono', monospace;
+    font-size: .85rem;
+    font-weight: 700;
+    color: #7ec8e3;
+    text-align: right;
+    padding-right: 2rem !important;
+    white-space: nowrap;
+  }
+
+  .fila-gran-total {
+    background: linear-gradient(90deg, rgba(192,57,43,.14), transparent);
+    opacity: 0;
+    animation: deslizar .5s 1s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .fila-gran-total td { padding: 1rem 0; border-top: 2px solid var(--rojo); }
+  .gt-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: .18em;
+    color: var(--blanco);
+    padding-left: 2rem !important;
+  }
+  .gt-monto {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--oro);
+    text-align: right;
+    padding-right: 2rem !important;
+    text-shadow: 0 0 22px rgba(240,192,64,.4);
+    white-space: nowrap;
+  }
+
+  .fila-flete td {
+    padding: .5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .flete-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .78rem;
+    color: rgba(255,255,255,.45);
+    padding-left: 2rem !important;
+    letter-spacing: .08em;
+  }
+  .flete-monto {
+    font-family: 'DM Mono', monospace;
+    font-size: .85rem;
+    color: rgba(255,255,255,.45);
+    text-align: right;
+    padding-right: 2rem !important;
+    white-space: nowrap;
+  }
+
+  .pie {
+    padding: .8rem 2rem 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,.05);
+    opacity: 0;
+    animation: deslizar .4s 1.15s ease forwards;
+  }
+  .pie .nota  { font-family: 'DM Mono', monospace; font-size: .6rem; color: rgba(255,255,255,.18); letter-spacing: .07em; }
+  .pie .marca { font-family: 'Bebas Neue', sans-serif; font-size: .85rem; letter-spacing: .18em; color: rgba(192,57,43,.45); }
+</style>
+</head>
+<body>
+<div class="tarjeta">
+
+  <div class="encabezado">
+    <div class="enc-top">
+      <h1>Precio Materiales</h1>
+      <div class="enc-proveedor">
+        <strong>Presupuesto</strong>
+        <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:1.05rem;color:#f0c040;font-weight:700;letter-spacing:.05em;">S/ 10,000.00</span>
+      </div>
+      <div class="enc-proveedor">
+        <strong>Saldo disponible</strong>
+        <span style="font-family:&#39;DM Mono&#39;,monospace;font-size:1.05rem;color:#7ec8e3;font-weight:700;letter-spacing:.05em;">S/ 4,892.40</span>
+      </div>
+    </div>
+    <div class="sub">Construcción 3er Piso · 29 Abr 2026</div>
+    <div class="barra-acento"></div>
+  </div>
+
+  <!-- VARILLAS -->
+  <div class="seccion-titulo">Varillas de Acero</div>
+  <table>
+    <thead>
+      <tr>
+        <th class="h-cant">Cant.</th>
+        <th class="h-desc">Descripción</th>
+        <th class="h-pu">P. Unit.</th>
+        <th class="h-tot">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="td-cant">30</td>
+        <td class="td-desc">Varilla ø ½" <span class="badge">SP</span></td>
+        <td class="td-pu">S/ 33.77</td>
+        <td class="td-tot">S/ 1,013.10</td>
+      </tr>
+      <tr>
+        <td class="td-cant">40</td>
+        <td class="td-desc">Varilla ø ⅜" <span class="badge">SP</span></td>
+        <td class="td-pu">S/ 18.83</td>
+        <td class="td-tot">S/ 753.20</td>
+      </tr>
+      <tr>
+        <td class="td-cant">20</td>
+        <td class="td-desc">Varilla ø ⅝" <span class="badge">SP</span></td>
+        <td class="td-pu">S/ 52.23</td>
+        <td class="td-tot">S/ 1,044.60</td>
+      </tr>
+      <tr class="fila-subtotal">
+        <td colspan="3" class="sub-label">Subtotal Varillas</td>
+        <td class="sub-monto">S/ 2,810.90</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- OTROS MATERIALES -->
+  <div class="seccion-titulo">Otros Materiales</div>
+  <table>
+    <thead>
+      <tr>
+        <th class="h-cant">Cant.</th>
+        <th class="h-desc">Descripción</th>
+        <th class="h-pu">P. Unit.</th>
+        <th class="h-tot">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="td-cant">30 kg</td>
+        <td class="td-desc">Alambre #08</td>
+        <td class="td-pu">S/ 4.00</td>
+        <td class="td-tot">S/ 120.00</td>
+      </tr>
+      <tr>
+        <td class="td-cant">30 kg</td>
+        <td class="td-desc">Alambre #16</td>
+        <td class="td-pu">S/ 4.00</td>
+        <td class="td-tot">S/ 120.00</td>
+      </tr>
+      <tr>
+        <td class="td-cant">4 kg</td>
+        <td class="td-desc">Clavo 2½"</td>
+        <td class="td-pu">S/ 4.50</td>
+        <td class="td-tot">S/ 18.00</td>
+      </tr>
+      <tr>
+        <td class="td-cant">5 kg</td>
+        <td class="td-desc">Clavo 2"</td>
+        <td class="td-pu">S/ 4.50</td>
+        <td class="td-tot">S/ 22.50</td>
+      </tr>
+      <tr>
+        <td class="td-cant">2 caj.</td>
+        <td class="td-desc">Clavo concreto 3"</td>
+        <td class="td-pu">S/ 12.00</td>
+        <td class="td-tot">S/ 24.00</td>
+      </tr>
+      <tr>
+        <td class="td-cant">50</td>
+        <td class="td-desc">Cemento Andino</td>
+        <td class="td-pu">S/ 31.30</td>
+        <td class="td-tot">S/ 1,565.00</td>
+      </tr>
+      <tr class="fila-subtotal">
+        <td colspan="3" class="sub-label">Subtotal Otros Materiales</td>
+        <td class="sub-monto">S/ 1,869.50</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- GASFITERÍA Y ÁRIDOS -->
+  <div class="seccion-titulo">Gasfitería y Áridos</div>
+  <table>
+    <thead>
+      <tr>
+        <th class="h-cant">Cant.</th>
+        <th class="h-desc">Descripción</th>
+        <th class="h-pu">P. Unit.</th>
+        <th class="h-tot">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="td-cant">1 jgo.</td>
+        <td class="td-desc">Tubo 3" y 4"</td>
+        <td class="td-pu">—</td>
+        <td class="td-tot">S/ 116.00</td>
+      </tr>
+      <tr>
+        <td class="td-cant">1</td>
+        <td class="td-desc">Pegamento para tubo</td>
+        <td class="td-pu">—</td>
+        <td class="td-tot">S/ 12.00</td>
+      </tr>
+      <tr>
+        <td class="td-cant">4 cub.</td>
+        <td class="td-desc">Arena gruesa</td>
+        <td class="td-pu">S/ 50.00</td>
+        <td class="td-tot">S/ 200.00</td>
+      </tr>
+      <tr>
+        <td class="td-cant">1½ cub.</td>
+        <td class="td-desc">Arena fina</td>
+        <td class="td-pu">S/ 66.67</td>
+        <td class="td-tot">S/ 100.00</td>
+      </tr>
+      <tr class="fila-subtotal">
+        <td colspan="3" class="sub-label">Subtotal Gasfitería y Áridos</td>
+        <td class="sub-monto">S/ 428.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- GRAN TOTAL -->
+  <table>
+    <tbody>
+      <tr class="fila-descuento">
+        <td colspan="3" class="desc-label">Descuento aplicado · Varillas y Otros Materiales</td>
+        <td class="desc-monto">− S/ 0.40</td>
+      </tr>
+      <tr class="fila-gran-total">
+        <td colspan="3" class="gt-label">Total General</td>
+        <td class="gt-monto">S/ 5,107.60</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pie">
+    <span class="nota">Precios en Soles peruanos (S/) · Sin IGV · Nº 000061</span>
+    <span class="marca">CONSTRUCCIÓN 3ER PISO</span>
+  </div>
+
+</div>
+
+
+</body></html>
